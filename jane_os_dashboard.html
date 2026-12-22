@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09070f">
+<title>JANE OS</title>
+<style>
+:root{color-scheme:dark;--bg:#09070f;--panel:#151020;--panel2:#1d142b;--line:#30213f;--text:#f4efff;--muted:#a99bbd;--accent:#bd8cff;--accent2:#8054bd}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% 0%,#25143a 0%,#100b19 42%,var(--bg) 78%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100svh;padding:22px 18px 28px}
+main{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;justify-content:space-between;align-items:center;padding:5px 2px 8px}
+.brand{font-size:12px;letter-spacing:.22em;color:#c5a6ed;font-weight:700}.status{font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.clock{padding:17px 18px 15px;border:1px solid var(--line);border-radius:23px;background:linear-gradient(145deg,rgba(35,23,51,.96),rgba(17,12,25,.96));box-shadow:0 12px 35px #0006}
+.time{font-size:clamp(52px,16vw,78px);font-weight:300;letter-spacing:-.07em;line-height:1;font-variant-numeric:tabular-nums}
+.date{margin-top:9px;color:#c5b7d6;font-size:13px;letter-spacing:.03em}
+.section-label{font-size:10px;letter-spacing:.18em;color:#a995bf;font-weight:700;margin:2px 2px 9px}
+.card{background:rgba(21,16,32,.94);border:1px solid var(--line);border-radius:20px;padding:15px}
+.assistant{display:flex;align-items:center;gap:13px}
+.orb{width:48px;height:48px;flex:0 0 48px;border-radius:16px;background:linear-gradient(145deg,#3a2455,#20152e);display:grid;place-items:center;color:#e1caff;font-size:22px;box-shadow:inset 0 0 18px #b98aff22}
+h2{font-size:15px;margin:0 0 4px;font-weight:600}.sub{font-size:11px;color:var(--muted);line-height:1.45}
+.action{margin-left:auto;border:1px solid #65458b;background:#2a1b3b;color:#eadcff;padding:10px 13px;border-radius:13px;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+.player{display:flex;align-items:center;gap:12px}
+.art{height:54px;width:54px;border-radius:13px;background:linear-gradient(135deg,#4c2868,#171020);display:grid;place-items:center;font-size:22px;color:#d9baff}
+.track{min-width:0;flex:1}.track strong{display:block;font-size:13px;font-weight:600}.track span{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.play{height:39px;width:39px;border-radius:50%;border:1px solid #76549c;background:#2c1d3d;color:#f1e6ff;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tile{border:1px solid var(--line);background:#171120;border-radius:16px;padding:13px 7px;text-align:center;color:#e8dcf6;text-decoration:none;font-size:11px}
+.tile b{display:block;font-size:19px;font-weight:500;margin-bottom:7px;color:#cba6f7}
+footer{text-align:center;color:#766986;font-size:9px;letter-spacing:.16em;padding:4px}
+button,a{-webkit-tap-highlight-color:transparent}
+@media(min-height:780px){main{padding-top:12px;gap:17px}.clock{padding-top:22px;padding-bottom:20px}.card{padding:17px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">JANE OS <span style="color:#795b9b">/</span> SMART DISPLAY</div><div class="status">SYSTEM ONLINE</div></header>
+<section class="clock">
+  <div class="time" id="time">--:--</div>
+  <div class="date" id="date">Cargando fecha…</div>
+</section>
+<section class="card">
+  <div class="section-label">ASISTENTE</div>
+  <div class="assistant">
+    <div class="orb">✦</div>
+    <div><h2>Alexa</h2><div class="sub">Asistente de voz · abre la app para hablar</div></div>
+    <a class="action" href="https://www.amazon.com/alexa" target="_blank" rel="noopener">Abrir Alexa ↗</a>
+  </div>
+</section>
+<section class="card">
+  <div class="section-label">MULTIMEDIA</div>
+  <div class="player">
+    <div class="art">♫</div>
+    <div class="track"><strong>Spotify</strong><span>Tu música, a un toque</span></div>
+    <a class="action" href="https://open.spotify.com" target="_blank" rel="noopener">Abrir ↗</a>
+  </div>
+</section>
+<section class="card">
+  <div class="section-label">ACCESOS RÁPIDOS</div>
+  <div class="grid">
+    <a class="tile" href="https://天气.com" onclick="this.href='https://www.google.com/search?q=clima';"><b>☼</b>Clima</a>
+    <a class="tile" href="https://calendar.google.com"><b>▦</b>Agenda</a>
+    <a class="tile" href="https://www.google.com/search?q=alarm"><b>◷</b>Alarmas</a>
+  </div>
+</section>
+<footer>BLACK / VIOLET INTERFACE · JANE OS</footer>
+</main>
+<script>
+function tick(){
+ const now=new Date();
+ document.getElementById('time').textContent=now.toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit',hour12:false});
+ document.getElementById('date').textContent=now.toLocaleDateString('es-EC',{weekday:'long',day:'numeric',month:'long'});
+}
+tick();setInterval(tick,1000);
+</script>
+</body></html>
